@@ -11,6 +11,16 @@ This document describes the initial direction. It is intentionally not final; us
 - Use Pi agent for provider/model registration and agentic flow execution.
 - Keep Bergerac's domain model independent from Pi internals.
 - Keep writer-owned content portable, inspectable, and editable outside the app.
+- Prioritize a minimal, distraction-free writing experience centered on the manuscript.
+- Make navigation and AI assistance available in side panels that can collapse or recede when not in use.
+- Prefer a non-technical Markdown editing experience suitable for writers who are not coders.
+- Defer timeline, story arc, and other visualization features until the core writing workflow is stable.
+
+## Editor Direction
+
+Bergerac should use an off-the-shelf Markdown editor when possible, provided the license is compatible with the project. The first choice to evaluate is Milkdown because it is Markdown-first, built for a friendlier rich editing experience, and should be more approachable for non-coders than a code-style editor.
+
+The editor should still preserve Markdown as the portable storage format, but the default interface should feel like writing prose rather than editing source text. Raw Markdown access can exist as an advanced or alternate mode if needed.
 
 ## High-Level Shape
 
@@ -164,6 +174,23 @@ Initial flows should be product-focused and grounded in the domain model:
 - Revise selected prose against a style guide.
 - Summarize chapters into continuity notes.
 - Check a story for continuity issues.
+- Run an adversarial editor review across a story, chapter, or selected passage.
+
+### Adversarial Editor Flow
+
+Bergerac should support an adversarial editor flow that reviews prose from deliberately critical points of view. The goal is not to rewrite the author's work automatically, but to surface issues the author may want to address.
+
+The flow should look for problems such as:
+
+- continuity errors across plot, character knowledge, timing, setting, and prior events
+- loss of human texture, including flat emotional beats, generic reactions, or scenes that feel mechanically generated
+- readability issues such as confusing sentences, uneven pacing, unclear stakes, or awkward transitions
+- repeated themes, images, phrases, conflicts, or emotional beats that feel accidental rather than intentional
+- style guide drift, including tone, point of view, tense, genre expectations, or dialogue conventions
+
+Multiple editor agents should be configurable for the same review. Each editor can use a separate model, prompt, persona, or review rubric so the author receives distinct points of view rather than a single averaged critique. For example, one editor might focus on continuity, another on literary texture, and another on commercial readability.
+
+The output should be reviewable and actionable: issue lists, annotations, severity, evidence from the manuscript, and suggested fixes. Suggested changes should go to the user for approval by default. A later workflow may allow a separate reconciliation agent to combine editor feedback into proposed patches, but that agent should still preserve user control over writer-owned content.
 
 ## Desktop Boundary
 
